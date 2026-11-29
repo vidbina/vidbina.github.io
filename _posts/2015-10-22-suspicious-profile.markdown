@@ -13,7 +13,7 @@ tags:
 redirect_from:
   - /rant/suspicious-profile/
 twitter:
-  image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/harassed_in_munich/precinct_small.png
+  image: https://vid.bina.me/img/harassed_in_munich/office.jpg
 og:
   type: article
   article: #see ogp.me/#types
@@ -69,10 +69,6 @@ devices as she is also an expect in singling out which rows
 on buses from Amsterdam "smell like they hosts weed-trafficking passengers"
 :unamused:. God forbid I talk back to a police officer.
 
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/harassed_in_munich/friend.png" alt="One of the officers that checked me for possession of narcotics next to their unmarked vehicle.">
-</div>
-
 We're taken out of the bus and the officers help themselves to a power trip
 by having me take off my shoes in front of the wonderful offices of
 Mercedes-Benz and Ernst and Young in Munich while they rummage through my
@@ -83,7 +79,7 @@ subliminally dots are being connected but I am no authority in psychology and
 neuroscience so I abstain from further comments.
 
 <div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/harassed_in_munich/office.png" alt="The Mercedes-Benz office in front of which the ordeal began.">
+  <img src="/img/harassed_in_munich/office.jpg" alt="The office building on the street where the search began.">
 </div>
 
 The funny thing is that I haven't once been involved in any offense but at
@@ -101,10 +97,6 @@ pinpointing targets by aroma that canines :dog: aren't consulted, as a matter
 of fact they are nowhere near the scene, yet I can't help but believe that
 man's best friend is a better skilled and more reliable "sniffer".
 
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/harassed_in_munich/carone.png" alt="one of the police cars">
-</div>
-
 Considering I am in Munich for a few appointments for new work, I am obviously
 not amused as keeping those parties waiting is not going to help me in
 achieving that objective (of scoring new work), however; unbeknown to me my
@@ -117,10 +109,6 @@ a Germanic language that I consider my mother tongue, and my late encounters in
 Germany over the last few months I have picked up a fair share of German to
 make sense of this conversation, but I keep myself composed. This is what it
 feels like to get in touch with the police? Unidirectional respect?
-
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/harassed_in_munich/cartwo.png" alt="One of the police cars">
-</div>
 
 At the station my luggage is turned upside down yet again and I'm patted down
 like there is no tomorrow. Nothing turned up. At this stage I am ordered to
@@ -136,10 +124,6 @@ station that I bought my ticket to, left to figure out alternative means of
 getting to my destination. The police doesn't even have the courtesy to at the
 very least offer me a drive back to the location where they ordered me to
 enter their vehicles after such a horrible experience.
-
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/harassed_in_munich/precinct.png" alt="The precinct">
-</div>
 
 Especially since it was rather obvious that we were singled out, being the few
 richly colored passengers on the bus, I have come to realize even more that
