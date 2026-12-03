@@ -70,8 +70,8 @@ on buses from Amsterdam "smell like they hosts weed-trafficking passengers"
 :unamused:. God forbid I talk back to a police officer.
 
 We're taken out of the bus and the officers help themselves to a power trip
-by having me take off my shoes in front of the wonderful offices of
-Mercedes-Benz and Ernst and Young in Munich while they rummage through my
+by having me take off my shoes in front of the wonderful office buildings
+in Munich while they rummage through my
 personal belongings for a second time. Pedestrians walk past and gawk at the
 display and bikers coast by glancing at the theatrics involving the police and
 a few richly colored gentlemen. There is so much wrong with this image and how
