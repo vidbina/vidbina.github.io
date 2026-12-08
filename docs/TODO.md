@@ -15,7 +15,6 @@ Audit of 2026-11-02. The items in each list can run in parallel unless they say 
 ## Later
 
 - [ ] `_config.yml`, `_plugins/`, `.github/workflows/`: Move to Jekyll 4 on Actions, including `submodules: true` for MathJax, as set out in `docs/decisions/0001-select-pages-build-path.md` (Impact: Security/DevEx, Effort: M)
-- [ ] S3 assets: The `vid.bina.me` bucket returns 403 `AllAccessDisabled` and its files are written off. 13 posts still hot-link it: 10 through `image:` or `twitter.image` (`oh-gpg`, `slack-broke-my-flow`, `constantly-es6`, `simple-tmux-with-muxy`, `pros-of-conses`, `mvula-overcome`, `sigmoid-change`, `list-sentence`, `ipa-api`, `outside-the-bubble`) and 5 through 17 body images or PDF embeds (`perfect-blogging-solution`, `oh-gpg`, `marathon-dreamin`, `pros-of-conses`, `secure-github-pages`). Per post, recover each file from the Wayback Machine where it replays and serve it from `img/`; otherwise remove the image or replace it with a caption, and drop or repoint the share image. Done: `suspicious-profile` (2026-11-29) (Impact: Content, Effort: L)
 - [ ] `talks/devops/dont-pee-in-my-sandbox/`: Replace the deck's three hot-linked Wikimedia images, one of them gone (`IBM_3277`, 404); the deck's policy blocks all three until they are hosted here or removed (Impact: Content, Effort: S)
 - [ ] External links: Sweep the 356 unique links, where 5 of a 32-link sample were dead (Impact: Content, Effort: L)
 - [ ] `_data/news.yml`, `_posts/`: Fix SEO metadata: duplicate twitter tags, missing canonicals, the `example.com` image in `hello-trickster`, raw `:emoji:` in descriptions (Impact: SEO, Effort: S)
@@ -41,6 +40,7 @@ Each asset needs a keep or remove decision from the operator. Removing one from 
 
 ## Completed
 
+- [x] S3 assets: Stop every post hot-linking the dead `vid.bina.me` bucket (403 `AllAccessDisabled`). The Wayback Machine had 5 of the files: the office photo in `suspicious-profile` and the 4 Mesos screenshots in `marathon-dreamin`, now served from `img/`. The rest were never archived: 15 body images are removed (4 in `suspicious-profile`, 11 across `perfect-blogging-solution`, `oh-gpg`, `pros-of-conses` and `secure-github-pages`), the 2 Erlang specification PDFs in `pros-of-conses` are replaced by a note, and 10 share images are dropped (Impact: Content, Effort: L, Completed: 2026-12-07)
 - [x] domcheck: Check the feed in CI with `check-embeds.py`, and add `.github/scripts/domcheck`, a read-only wrapper that agent seats can allow-list instead of `python3` (Impact: Security/DevEx, Effort: S, Completed: 2026-11-26)
 - [x] `_config.yml`: Remove the `jemoji` entry, which Jekyll never loaded because `gems:` is also set (Impact: DevEx, Effort: S, Completed: 2026-11-26)
 - [x] `_posts/`: List the categories of 8 posts under `categories:`, so the feed shows one term per category and every URL stays the same (Impact: SEO, Effort: S, Completed: 2026-11-26)
