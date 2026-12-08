@@ -9,10 +9,8 @@ tags:
  - terminal
  - terminal multiplexer
  - zsh
-image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/es6const_thumb.png
 twitter:
-  card: summary_large_image
-  image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/es6const1.png
+  card: summary
 og:
   type: article
   article: #see ogp.me/#types

@@ -20,10 +20,8 @@ og:
 #   - og:value: value
 #     og:attr: foo
 #   - og:value: value
-image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/list-stars.png
 twitter:
   card: summary
-  image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/list-stars.png
 head: mugshot
 mathjax: true
 emojify: true
