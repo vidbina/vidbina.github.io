@@ -54,12 +54,6 @@ is quite common for service providers to request the addition of `TXT` records
 from their clients in order to allow the client to demonstrate some control
 over the domain in question.
 
-{% if false %}
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/dns-for-kloudsec.png" alt="Updating DNS records through Route53 to get started with Kloudsec" />
-</div>
-{% endif %}
-
 ## Update CORS Policies
 
 I serve some assets through S3 buckets. In order to ensure that my assets
@@ -68,10 +62,6 @@ on the buckets of interest. In my case, I rather explicitly state the domain
 which is allowed to access the bucket cross domain which. Since
 `http://vid.bina.me` is different to `https://vid.bina.me` I will need to
 reflect that in my CORS policy.
-
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/cors-aws-s3.gif" alt="CORS needs to be setup on S3 in order to access resources from the web page" />
-</div>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

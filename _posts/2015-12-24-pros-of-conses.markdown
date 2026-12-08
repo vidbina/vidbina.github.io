@@ -10,10 +10,8 @@ tags:
  - Erlang
  - list cons
  - immutable
-image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/erlcons_thumb.png
 twitter:
-  card: summary_large_image
-  image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/erlcons.png
+  card: summary
 og:
   type: article
   article: #see ogp.me/#types
@@ -62,8 +60,8 @@ great job in explaining lists too by the way and if you want to get a deeper
 understanding I have attached a fragment of the Erlang Specification Draft 0.7
 below, otherwise just skip the PDF.
 
-<div class="element document portrait-a4">
-  <embed class="a4" src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/doc/erlang/erl_spec47_lists.pdf">
+<div class="element note">
+The fragment of the Erlang Specification Draft that was attached here is no longer available.
 </div>
 
 It always helps to truly understand how things work... Variables in Erlang
@@ -167,15 +165,11 @@ have to create a new monkey to look at the newly created mole. Now we'll have a
 list in which the monkey looks at the mole which looks at the ghost, but as
 you noticed we had to recreate the entire list on the left-hand side. Bummer!
 
-<div class="element image">
-<img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/gif/erl_list_add_single.gif" alt="Demonstrating how expensive List++[Item] is in Erlang">
-</div>
-
 Section 6.13.1 in the Erlang Specification Draft contains a formal definition
 of the `++` operator which I attached below for your convenience :wink:.
 
-<div class="element document portrait-a4">
-  <embed class="a4" src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/doc/erlang/erl_spec47_listops.pdf">
+<div class="element note">
+The fragment of the Erlang Specification Draft that was attached here is no longer available.
 </div>
 
 ## Prepend
@@ -184,10 +178,6 @@ In order to use the `++` list operator without having to step through an
 entire list which could very well be comprised of a million misbehaving
 critters it would be more sensible to have the list on the right-hand side of
 the operator.
-
-<div class="element image">
-<img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/gif/erl_single_add_list.gif" alt="Demonstrating how cheap [Item]++List is in Erlang">
-</div>
 
 ```erlang
 OkayNoFlyList = [ghost]++NoFlyList.
@@ -233,10 +223,6 @@ ghost looking at something, that very something we call the tail :wink:. Which d
 monkey, which is looking at a blind mole. In the `[ghost]++NoFlyList` approach
 we create the ghost, and subsequently have to recreate a copy of it to look at
 whatever the hell is first up in the `NoFlyList`.
-
-<div class="element image">
-<img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/gif/erl_list_cons.gif" alt="Demonstrating how cheap [Item|List] is in Erlang">
-</div>
 
 Always remember that using a non-list tail will result to a improper list,
 with which you will most likely have a bad time

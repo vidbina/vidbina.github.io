@@ -10,10 +10,8 @@ tags:
  - study
  - engineering
  - work
-image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/noslack_thumb.png
 twitter:
-  card: summary_large_image
-  image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/noslack.png
+  card: summary
 og:
   type: article
   article: #see ogp.me/#types

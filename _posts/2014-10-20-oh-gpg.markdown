@@ -13,10 +13,8 @@ tags:
  - security
  - tool
  - gpg
-image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/gpglock_thumb.png
 twitter:
   card: summary
-  image: https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/twitter-cards/gpglock_thumb.png
 og:
   type: article
   article: #see ogp.me/#types
@@ -59,10 +57,6 @@ Unless a passphrase is set, it is very easy for anyone who acquires the secret
 key to impersonate the identity associated to the key. With a proper passphrase
 set the party acquiring the key still needs to figure out what the passphrase
 is and depending on the type of key it may take them some time.
-
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/gpg_gen_key.gif" alt="generating a GPG key" />
-</div>
 
 ## Encrypting
 
@@ -139,10 +133,6 @@ subsequently compressed.
 gpg --sign code.txt
 ```
 
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/gpg_sign.gif" alt="Signing a document" />
-</div>
-
 Because the output of the regular sign operation leads to a compressed binary
 file one would do itself a service to not view it with a text editor or pager,
 but with a hex editor. In case `xxd` is installed one can view the output with
@@ -161,10 +151,6 @@ uncompressed ASCII-armored signature.
 gpg --clearsign code.txt
 ```
 
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/gpg_clearsign.gif" alt="Clearsigning a document" />
-</div>
-
 ### Separate Signature
 In some cases one may want the signature separate from the message, in that
 case one may use the `--detach-sign` argument.
@@ -172,10 +158,6 @@ case one may use the `--detach-sign` argument.
 ```bash
 gpg --detach-sign code.txt
 ```
-
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/gpg_detachsign.gif" alt="Producing a detached signature for a document" />
-</div>
 
 ## Verifying
 
@@ -197,10 +179,6 @@ gpg --verify code.txt.sig code.txt
 Sometimes one may fire up an application that may need to make multiple request
 for input from encrypted resources. Supposing a passphrase is used, the prompt
 could be presented every time the encrypted content is consulted.
-
-<div class="element image">
-  <img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/gpgagent-mutt.png" alt="GPGagent popping up to decrypt a password needed by Mutt" />
-</div>
 
 The agent allows you to enter the passphrase once for a certain duration in
 which is remembers and and handles the passphrase dance for as long as the
