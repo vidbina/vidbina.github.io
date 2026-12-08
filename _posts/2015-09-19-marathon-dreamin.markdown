@@ -113,7 +113,7 @@ terminated framework (provided that the 10 seconds have already expired :wink:)
 one can enter the job's sandbox o observe the output to `stderr` and `stdout`.
 
 <div class="element image">
-<img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/mesos-frameworks-envo.png" alt="The Mesos frameworks view allows one to observe running and terminated frameworks">
+<img src="/img/marathon-dreamin/mesos-frameworks-envo.png" alt="The Mesos frameworks view allows one to observe running and terminated frameworks">
 </div>
 
 Mesos jobs are executed from the directory and environment in which the
@@ -127,7 +127,7 @@ Upon adding another Marathon job, the framework (being Marathon) manages the
 environment in which the call is executed.
 
 <div class="element image">
-<img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/mesos-marathon-add-envo.png" alt="Adding a Marathon job">
+<img src="/img/marathon-dreamin/mesos-marathon-add-envo.png" alt="Adding a Marathon job">
 </div>
 
 By adding a Marathon job that echoes `env` and observing the `stdout`
@@ -138,11 +138,11 @@ portrayed in the following figures) allows us to introspect `stdout` for the
 task of interest.
 
 <div class="element image">
-<img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/mesos-jobs-envo.png" alt="The mesos portal allows one to get into the job's sandbox">
+<img src="/img/marathon-dreamin/mesos-jobs-envo.png" alt="The mesos portal allows one to get into the job's sandbox">
 </div>
 
 <div class="element image">
-<img src="https://s3.eu-central-1.amazonaws.com/vid.bina.me/img/screenshots/mesos-sandbox-envo.png" alt="A look inside the Mesos sandbox allows one to view the job's stderr and stdout">
+<img src="/img/marathon-dreamin/mesos-sandbox-envo.png" alt="A look inside the Mesos sandbox allows one to view the job's stderr and stdout">
 </div>
 
 [marathon-rest]: https://mesosphere.github.io/marathon/docs/rest-api.html
