@@ -1,0 +1,42 @@
+{%- comment -%}
+  Prints include.text for a meta tag: :shortcode: emoji and HTML tags removed,
+  whitespace collapsed, and double quotes escaped so they cannot end the
+  attribute. Entities such as &hellip; are kept. The index still shows the emoji, because emojify.js
+  renders them there; a meta tag has no script, so the codes would show raw.
+  GitHub Pages ignores _plugins/, so the emojify filter cannot do this.
+
+  A shortcode is a run of a-z, 0-9, _, + or - between two colons that holds
+  at least one letter, so "10:30:15" and "https://" are left alone.
+{%- endcomment -%}
+{%- assign letters = "abcdefghijklmnopqrstuvwxyz" -%}
+{%- assign allowed = "abcdefghijklmnopqrstuvwxyz0123456789_+-" -%}
+{%- assign src = include.text | append: " " -%}
+{%- assign parts = src | split: ":" -%}
+{%- assign last = parts.size | minus: 1 -%}
+{%- assign out = parts[0] -%}
+{%- assign prev_code = false -%}
+{%- for i in (1..last) -%}
+  {%- assign t = parts[i] -%}
+  {%- if prev_code -%}
+    {%- assign out = out | append: t -%}
+    {%- assign prev_code = false -%}
+  {%- else -%}
+    {%- assign is_code = false -%}
+    {%- if i < last and t != "" -%}
+      {%- assign is_code = true -%}
+      {%- assign has_letter = false -%}
+      {%- assign chars = t | split: "" -%}
+      {%- for c in chars -%}
+        {%- unless allowed contains c -%}{%- assign is_code = false -%}{%- endunless -%}
+        {%- if letters contains c -%}{%- assign has_letter = true -%}{%- endif -%}
+      {%- endfor -%}
+      {%- unless has_letter -%}{%- assign is_code = false -%}{%- endunless -%}
+    {%- endif -%}
+    {%- if is_code -%}
+      {%- assign prev_code = true -%}
+    {%- else -%}
+      {%- assign out = out | append: ":" | append: t -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- out | strip_html | normalize_whitespace | replace: " ,", "," | replace: " .", "." | strip | replace: '"', "&quot;" -}}
