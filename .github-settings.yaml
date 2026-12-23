@@ -41,3 +41,7 @@ branch_protection:
     - "Build the site as GitHub Pages does"
     - "No third party loads before consent"
     - "Red case — embed check rejects leaks"
+
+  # PREFERENCE: the owner's choice (2026-12-23). Admins can't merge or push
+  # past a red required check either; a red check gets fixed, not bypassed.
+  enforce_admins: true
