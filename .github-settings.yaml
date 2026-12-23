@@ -30,3 +30,14 @@ branch_protection:
 
   # PREFERENCE
   require_status_checks: true
+
+  # PREFERENCE: the check names as GitHub reports them on a PR. Only checks
+  # that run on every PR to master belong here; a required check that never
+  # reports blocks the PR. "Validate settings specs against schema" is left
+  # out, because lint-settings.yaml runs only when the settings files change.
+  required_status_checks:
+    - "Validate PR title"
+    - "Red case — PR-title pattern rejects bad subjects"
+    - "Build the site as GitHub Pages does"
+    - "No third party loads before consent"
+    - "Red case — embed check rejects leaks"

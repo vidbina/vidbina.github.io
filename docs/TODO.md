@@ -10,7 +10,7 @@ Audit of 2026-11-02. The items in each list can run in parallel unless they say 
 
 ## Next
 
-- [ ] GitHub settings: Protect `master` with required status checks, which `.github-settings.yaml` declares but the live branch lacks (Impact: DevEx, Effort: S, Owner: needs operator approval)
+- [ ] GitHub settings: Protect `master` with the required status checks that `.github-settings.yaml` lists, including the Pages build check in `check-embeds.yaml`; the live branch has no protection yet (Impact: DevEx, Effort: S, Owner: operator applies the setting)
 
 ## Later
 
