@@ -1,6 +1,10 @@
 name: Check embeds
 
-# Builds the site the way legacy GitHub Pages does and fails when a page
+# Builds the site the way legacy GitHub Pages does, so a change Pages would
+# refuse to build fails here before merge. The build job hands the built
+# _site to the embed check, so the site is built once per run.
+#
+# The embed check fails when a page
 # could load a third party before the visitor agrees: an embed outside a
 # consent gate that the page's Content-Security-Policy allows, a page with
 # third-party loads and no policy, or a gate whose provider has no
@@ -18,8 +22,8 @@ permissions:
   contents: read
 
 jobs:
-  check-embeds:
-    name: No third party loads before consent
+  build:
+    name: Build the site as GitHub Pages does
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,13 +34,45 @@ jobs:
 
       # Same github-pages version as `make preview`, read from the Makefile
       # so the two cannot drift.
+      - name: Install github-pages
+        run: gem install github-pages -v "$(sed -n 's/^GITHUB_PAGES=//p' Makefile)" --no-document --silent
+
       - name: Build the site
         env:
           PAGES_REPO_NWO: ${{ github.repository }}
           JEKYLL_GITHUB_TOKEN: ${{ github.token }}
+        run: github-pages build --destination _site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 1
+
+      # Permanent red case (CONTRIBUTING.md "Enforcement Mechanisms"): the
+      # same build must refuse a page with an unclosed Liquid tag, or this
+      # job proves nothing about broken pages.
+      - name: Red case — a broken page fails the build
+        env:
+          PAGES_REPO_NWO: ${{ github.repository }}
+          JEKYLL_GITHUB_TOKEN: ${{ github.token }}
         run: |
-          gem install github-pages -v "$(sed -n 's/^GITHUB_PAGES=//p' Makefile)" --no-document --silent
-          github-pages build --destination _site
+          if github-pages build --source .github/fixtures/build/fail-liquid --destination "$RUNNER_TEMP/red"; then
+            echo "::error::fail-liquid built but should fail"
+            exit 1
+          fi
+
+  check-embeds:
+    name: No third party loads before consent
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
 
       - name: Check every page
         run: python3 .github/scripts/check-embeds.py _site _data/embeds
