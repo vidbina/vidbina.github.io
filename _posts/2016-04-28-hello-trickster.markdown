@@ -20,10 +20,6 @@ og:
 #   - og:value: value
 #     og:attr: foo
 #   - og:value: value
-image: http://example.com
-twitter:
-  card: summary_large_image
-  image: http://example.com
 head: mugshot
 emojify: true
 ---
