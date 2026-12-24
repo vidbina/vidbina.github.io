@@ -13,7 +13,6 @@ Audit of 2026-11-02. The items in each list can run in parallel unless they say 
 ## Later
 
 - [ ] `_config.yml`, `_plugins/`, `.github/workflows/`: Move to Jekyll 4 on Actions, including `submodules: true` for MathJax, as set out in `docs/decisions/0001-select-pages-build-path.md` (Impact: Security/DevEx, Effort: M)
-- [ ] `talks/devops/dont-pee-in-my-sandbox/`: Replace the deck's three hot-linked Wikimedia images, one of them gone (`IBM_3277`, 404); the deck's policy blocks all three until they are hosted here or removed (Impact: Content, Effort: S)
 - [ ] External links: Sweep the 356 unique links, where 5 of a 32-link sample were dead (Impact: Content, Effort: L)
 - [ ] Emoji: Add the missing `:facepalm:` and `:thinking:` images (Impact: UX, Effort: S)
 - [ ] `images/`, `fonts/`: Trim about 746 unused emoji PNGs, unused Montserrat Alternates fonts and `fonts/entypo.zip` (Impact: Performance, Effort: S)
@@ -37,6 +36,7 @@ Each asset needs a keep or remove decision from the operator. Removing one from 
 
 ## Completed
 
+- [x] `talks/devops/dont-pee-in-my-sandbox/`: Stop hot-linking the deck's three Wikimedia images, which its policy blocked. The IBM 704 and IBM 360/85 photos are public domain and now served next to the deck, with a credit line. `IBM_3277_Display.jpg` was deleted from Commons, so its slide now shows a text link to the IBM 3270 article. The policy is unchanged (Impact: Content, Effort: S, Completed: 2026-12-23)
 - [x] SEO metadata: Drop the repeated `twitter:site`, `twitter:creator` and `twitter:image` tags from every page, add a canonical link to every page on the default layout, drop the `example.com` image and the image-less large card from `hello-trickster`, and strip raw `:emoji:` codes and `<code>` markup from `og:description` (the index still shows the emoji). Descriptions holding a `"` no longer end the tag early. `_data/news.yml` had no metadata issue (Impact: SEO, Effort: S, Completed: 2026-12-23)
 - [x] GitHub settings: Protect `master` with the five required status checks that `.github-settings.yaml` lists, including the new Pages build check in `check-embeds.yaml`, with `enforce_admins` on so admins can't merge past a red check either (Impact: DevEx, Effort: S, Completed: 2026-12-23)
 - [x] S3 assets: Stop every post hot-linking the dead `vid.bina.me` bucket (403 `AllAccessDisabled`). The Wayback Machine had 5 of the files: the office photo in `suspicious-profile` and the 4 Mesos screenshots in `marathon-dreamin`, now served from `img/`. The rest were never archived: 15 body images are removed (4 in `suspicious-profile`, 11 across `perfect-blogging-solution`, `oh-gpg`, `pros-of-conses` and `secure-github-pages`), the 2 Erlang specification PDFs in `pros-of-conses` are replaced by a note, and 10 share images are dropped (Impact: Content, Effort: L, Completed: 2026-12-07)
