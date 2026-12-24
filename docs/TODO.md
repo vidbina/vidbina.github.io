@@ -10,8 +10,6 @@ Audit of 2026-11-02. The items in each list can run in parallel unless they say 
 
 ## Next
 
-- [ ] GitHub settings: Protect `master` with required status checks, which `.github-settings.yaml` declares but the live branch lacks (Impact: DevEx, Effort: S, Owner: needs operator approval)
-
 ## Later
 
 - [ ] `_config.yml`, `_plugins/`, `.github/workflows/`: Move to Jekyll 4 on Actions, including `submodules: true` for MathJax, as set out in `docs/decisions/0001-select-pages-build-path.md` (Impact: Security/DevEx, Effort: M)
@@ -40,6 +38,7 @@ Each asset needs a keep or remove decision from the operator. Removing one from 
 
 ## Completed
 
+- [x] GitHub settings: Protect `master` with the five required status checks that `.github-settings.yaml` lists, including the new Pages build check in `check-embeds.yaml`, with `enforce_admins` on so admins can't merge past a red check either (Impact: DevEx, Effort: S, Completed: 2026-12-23)
 - [x] S3 assets: Stop every post hot-linking the dead `vid.bina.me` bucket (403 `AllAccessDisabled`). The Wayback Machine had 5 of the files: the office photo in `suspicious-profile` and the 4 Mesos screenshots in `marathon-dreamin`, now served from `img/`. The rest were never archived: 15 body images are removed (4 in `suspicious-profile`, 11 across `perfect-blogging-solution`, `oh-gpg`, `pros-of-conses` and `secure-github-pages`), the 2 Erlang specification PDFs in `pros-of-conses` are replaced by a note, and 10 share images are dropped (Impact: Content, Effort: L, Completed: 2026-12-07)
 - [x] domcheck: Check the feed in CI with `check-embeds.py`, and add `.github/scripts/domcheck`, a read-only wrapper that agent seats can allow-list instead of `python3` (Impact: Security/DevEx, Effort: S, Completed: 2026-11-26)
 - [x] `_config.yml`: Remove the `jemoji` entry, which Jekyll never loaded because `gems:` is also set (Impact: DevEx, Effort: S, Completed: 2026-11-26)
